@@ -1,0 +1,641 @@
+html_content = """<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 21st Birthday, Rasyiq! 💗</title>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:ital,wght@0,400;0,600;0,700;1,400&family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ffeef4 0%, #ffd6e0 50%, #fec5bb 100%);
+            font-family: 'Nunito', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+            padding: 20px 10px;
+        }
+
+        /* Floating Background Hearts */
+        .bg-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .bg-heart {
+            position: absolute;
+            color: rgba(255, 182, 193, 0.6);
+            animation: floatUp 8s infinite linear;
+            font-size: 20px;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) scale(0.8) rotate(0deg);
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-10vh) scale(1.2) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Main Container */
+        .container {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            max-width: 650px;
+        }
+
+        /* Envelope Wrapper */
+        .envelope-wrapper {
+            perspective: 1000px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .envelope-wrapper:hover {
+            transform: scale(1.03);
+        }
+
+        /* Envelope Base */
+        .envelope {
+            width: 320px;
+            height: 220px;
+            background-color: #ffb3c6;
+            position: relative;
+            border-radius: 12px;
+            box-shadow: 0 15px 35px rgba(233, 30, 99, 0.25);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.5s ease;
+        }
+
+        /* Envelope Flap Top */
+        .envelope::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 160px solid transparent;
+            border-right: 160px solid transparent;
+            border-top: 120px solid #ff8fa3;
+            transform-origin: top;
+            transition: transform 0.6s ease-in-out 0.2s, z-index 0.2s ease-in-out 0.2s;
+            z-index: 5;
+            border-radius: 4px;
+        }
+
+        /* Envelope Front Pocket */
+        .envelope-pocket {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 160px solid #ff8fa3;
+            border-right: 160px solid #ff8fa3;
+            border-bottom: 110px solid #ff758f;
+            border-top: 110px solid transparent;
+            border-radius: 0 0 12px 12px;
+            z-index: 4;
+        }
+
+        /* Seal / Heart Sticker */
+        .heart-seal {
+            position: absolute;
+            top: 100px;
+            z-index: 6;
+            background: #ffffff;
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 26px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            animation: pulse 1.8s infinite ease-in-out;
+            transition: opacity 0.3s ease;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.12); }
+        }
+
+        .click-hint {
+            margin-top: 25px;
+            font-family: 'Fredoka', sans-serif;
+            color: #c7254e;
+            font-size: 1.15rem;
+            background: rgba(255, 255, 255, 0.85);
+            padding: 10px 22px;
+            border-radius: 30px;
+            box-shadow: 0 4px 15px rgba(255, 105, 180, 0.2);
+            backdrop-filter: blur(5px);
+            animation: floatHint 2s infinite ease-in-out;
+            letter-spacing: 0.5px;
+            border: 2px solid #ffb3c6;
+        }
+
+        @keyframes floatHint {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
+        /* Letter Card Modal / Box */
+        .card-container {
+            display: none;
+            opacity: 0;
+            transform: translateY(40px) scale(0.95);
+            transition: all 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            width: 100%;
+            max-width: 620px;
+            background: #fffdfc;
+            border-radius: 24px;
+            padding: 40px 35px;
+            box-shadow: 0 20px 50px rgba(216, 27, 96, 0.2);
+            border: 3px solid #ffe3ec;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-container.show {
+            display: block;
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Card Decorative Header Bar */
+        .card-header-bar {
+            text-align: center;
+            padding-bottom: 20px;
+            margin-bottom: 25px;
+            border-bottom: 2px dashed #ffccd5;
+            position: relative;
+        }
+
+        .card-title {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.8rem;
+            color: #d81b60;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .card-date {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 0.95rem;
+            color: #ff758f;
+            background: #fff0f3;
+            display: inline-block;
+            padding: 4px 16px;
+            border-radius: 20px;
+            letter-spacing: 1px;
+            font-weight: 500;
+        }
+
+        /* Letter Content Styling */
+        .letter-content {
+            color: #4a4a4a;
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        .salutation {
+            font-family: 'Caveat', cursive;
+            font-size: 2.1rem;
+            color: #c2185b;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .letter-p {
+            margin-bottom: 18px;
+            text-align: justify;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #fff0f5 0%, #ffe6ed 100%);
+            border-left: 4px solid #ff4d6d;
+            padding: 16px 20px;
+            border-radius: 0 16px 16px 0;
+            margin: 22px 0;
+            font-weight: 600;
+            color: #800f2f;
+            box-shadow: 0 4px 12px rgba(255, 77, 109, 0.08);
+        }
+
+        .highlight-box p {
+            margin-bottom: 8px;
+        }
+        .highlight-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        .closing-section {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px dashed #ffccd5;
+        }
+
+        .poem-block {
+            font-style: italic;
+            background: #fff8f9;
+            padding: 15px 20px;
+            border-radius: 12px;
+            border: 1px solid #ffccd5;
+            color: #a4133c;
+            margin: 18px 0;
+            text-align: center;
+            line-height: 1.6;
+        }
+
+        .signature {
+            margin-top: 25px;
+            text-align: right;
+            font-family: 'Caveat', cursive;
+            font-size: 2.2rem;
+            color: #c2185b;
+            font-weight: 700;
+        }
+
+        /* Close / Replay Button */
+        .reopen-btn {
+            display: block;
+            margin: 30px auto 0;
+            background: linear-gradient(135deg, #ff758f 0%, #ff4d6d 100%);
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 25px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(255, 77, 109, 0.35);
+            transition: all 0.3s ease;
+        }
+
+        .reopen-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(255, 77, 109, 0.45);
+        }
+
+        /* Sparkle / Confetti Canvas */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        /* Responsive tweaks */
+        @media (max-width: 480px) {
+            .envelope {
+                width: 280px;
+                height: 190px;
+            }
+            .envelope::before {
+                border-left-width: 140px;
+                border-right-width: 140px;
+                border-top-width: 105px;
+            }
+            .envelope-pocket {
+                border-left-width: 140px;
+                border-right-width: 140px;
+                border-bottom-width: 95px;
+                border-top-width: 95px;
+            }
+            .heart-seal {
+                top: 80px;
+            }
+            .card-container {
+                padding: 25px 20px;
+            }
+            .card-title {
+                font-size: 1.4rem;
+            }
+            .salutation {
+                font-size: 1.8rem;
+            }
+            .letter-content {
+                font-size: 0.98rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Floating Background Hearts -->
+    <div class="bg-hearts" id="bgHearts"></div>
+
+    <!-- Canvas for Confetti / Hearts Explosion -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <div class="container">
+        
+        <!-- Envelope Screen -->
+        <div id="envelopeScreen" style="display: flex; flex-direction: column; align-items: center;">
+            <div class="envelope-wrapper" onclick="openLetter()">
+                <div class="envelope">
+                    <div class="heart-seal">💌</div>
+                    <div class="envelope-pocket"></div>
+                </div>
+            </div>
+            <div class="click-hint" onclick="openLetter()">✨ Pencet suratnya untuk buka ✨</div>
+        </div>
+
+        <!-- Opened Letter Card -->
+        <div class="card-container" id="cardContainer">
+            
+            <div class="card-header-bar">
+                <div class="card-title">
+                    <span>💗</span> Happy 21st Birthday, Rasyiq <span>💗</span>
+                </div>
+                <div class="card-date">7 AGUSTUS 2026</div>
+            </div>
+
+            <div class="letter-content">
+                <div class="salutation">My favorite person,</div>
+
+                <p class="letter-p">
+                    Selamat ulang tahun yang ke-21, ya, sayang. 🤍
+                </p>
+
+                <p class="letter-p">
+                    Maaf karena kartu ini baru aku kasih sekarang. Tapi meskipun terlambat, aku tetap pengin kamu punya sesuatu yang bisa kamu simpan dan baca kapan pun kamu butuh diingatkan kalau ada seseorang yang benar-benar bangga dan bersyukur karena kamu ada.
+                </p>
+
+                <p class="letter-p" style="font-weight: 600; color: #c2185b;">
+                    Di umur kamu yang ke-21 ini, aku cuma mau bilang satu hal:<br>
+                    <span style="font-size: 1.15rem; color: #ff4d6d;">Aku bersyukur banget kamu ada di hidup aku.</span>
+                </p>
+
+                <p class="letter-p">
+                    Mungkin aku nggak selalu bisa mengungkapkannya dengan baik. Kadang aku terlalu sibuk sama pikiranku sendiri, kadang kita juga punya hari-hari yang nggak selalu mudah. Tapi di balik semua itu, kehadiran kamu tetap jadi sesuatu yang berarti buat aku.
+                </p>
+
+                <p class="letter-p">
+                    Terima kasih karena sudah menjadi bagian dari banyak cerita dalam hidup aku. Terima kasih untuk waktu yang kamu kasih, untuk hal-hal kecil yang mungkin menurut kamu biasa aja, tapi sebenarnya berarti buat aku. Terima kasih karena sudah menjadi seseorang yang bisa aku cari, aku ceritain banyak hal, aku rindukan, dan aku sayangi.
+                </p>
+
+                <div class="highlight-box">
+                    <p>✨ Dan hari ini, aku juga mau kamu tahu kalau aku bangga sama kamu. Banget.</p>
+                    <p style="font-weight: normal; margin-top: 6px; font-style: italic;">
+                        Aku lihat sendiri bagaimana kamu terus berusaha dan berkembang. Kamu mungkin kadang nggak sadar seberapa keren diri kamu sendiri, tapi aku bisa melihatnya.
+                    </p>
+                </div>
+
+                <p class="letter-p">
+                    Kamu dipanggil oleh banyak perusahaan besar untuk interview magang. Itu bukan sesuatu yang terjadi begitu saja. Itu adalah bukti bahwa kemampuan, usaha, dan potensi kamu dilihat oleh orang lain.
+                </p>
+
+                <p class="letter-p">
+                    Dan sekarang kamu akhirnya resmi akan menjalani magang di <strong>Patra Jasa</strong>. Aku bangga banget bisa melihat kamu sampai di titik ini. Bukan cuma karena nama perusahaannya besar, tapi karena aku tahu bahwa orang hebat memang pantas mendapatkan kesempatan di tempat yang hebat.
+                </p>
+
+                <p class="letter-p" style="text-align: center; font-size: 1.1rem; color: #d81b60; font-weight: 600; margin: 20px 0;">
+                    Dan menurut aku, kamu adalah orang hebat itu. 🤍
+                </p>
+
+                <p class="letter-p">
+                    Aku harap di usia 21 ini kamu semakin percaya sama diri kamu sendiri. Jangan terlalu sering merasa kamu kurang, jangan terlalu meragukan kemampuan kamu, dan jangan lupa melihat sejauh apa kamu sudah berjalan.
+                </p>
+
+                <div class="highlight-box" style="border-left-color: #ff8fa3; background: #fff5f7;">
+                    <p>Kalau suatu hari nanti kamu merasa gagal, capek, atau merasa nggak cukup baik, aku harap kamu bisa membuka kartu ini lagi dan ingat:</p>
+                    <p style="margin-top: 8px;">🌸 Aku melihat kamu.</p>
+                    <p>🌸 Aku percaya sama kamu.</p>
+                    <p>🌸 Aku bangga sama kamu.</p>
+                    <p>🌸 Dan aku akan selalu senang melihat kamu bertumbuh menjadi versi terbaik dari dirimu.</p>
+                </div>
+
+                <p class="letter-p">
+                    Aku nggak tahu nanti hidup akan membawa kita ke mana. Tapi untuk sekarang, aku cuma mau menikmati setiap perjalanan yang masih bisa kita lewati bersama.
+                </p>
+
+                <p class="letter-p">
+                    Semoga umur 21 membawa banyak hal baik buat kamu. Semoga pekerjaan, pendidikan, impian, dan semua hal yang sedang kamu perjuangkan perlahan menemukan jalannya. Semoga kamu selalu dikelilingi orang-orang yang menghargai kamu.
+                </p>
+
+                <p class="letter-p" style="color: #c2185b; font-weight: 600;">
+                    Dan semoga, di antara banyak orang yang akan kamu temui sepanjang hidupmu, kamu selalu tahu bahwa ada satu orang yang akan selalu punya tempat khusus untuk kamu di hatinya.
+                </p>
+
+                <p class="letter-p" style="font-size: 1.2rem; font-weight: 700; color: #ff4d6d; text-align: center; margin: 15px 0;">
+                    Aku.
+                </p>
+
+                <div class="closing-section">
+                    <p style="font-weight: 600; color: #d81b60; font-size: 1.1rem;">
+                        Happy 21st birthday, Rasyiq. 🎂💗
+                    </p>
+                    <p style="color: #ff4d6d; font-weight: 600; margin-top: 4px;">
+                        I'm so, so proud of you.
+                    </p>
+
+                    <div class="poem-block">
+                        Here's to 21 —<br>
+                        to growing, learning, dreaming, succeeding,<br>
+                        and hopefully making many more beautiful memories together.
+                    </div>
+
+                    <div class="signature">
+                        With all my love,<br>
+                        Shafira ♡
+                    </div>
+                </div>
+
+            </div>
+
+            <button class="reopen-btn" onclick="closeLetter()">Lipat Surat Kembali 💌</button>
+        </div>
+
+    </div>
+
+    <script>
+        // Create Floating Background Hearts
+        const bgHeartsContainer = document.getElementById('bgHearts');
+        const heartSymbols = ['💗', '🌸', '✨', '💖', '🤍', '💕'];
+        
+        for (let i = 0; i < 25; i++) {
+            const heart = document.createElement('div');
+            heart.className = 'bg-heart';
+            heart.innerText = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDelay = (Math.random() * 8) + 's';
+            heart.style.animationDuration = (6 + Math.random() * 6) + 's';
+            bgHeartsContainer.appendChild(heart);
+        }
+
+        // Open Letter Function
+        function openLetter() {
+            const envelopeScreen = document.getElementById('envelopeScreen');
+            const cardContainer = document.getElementById('cardContainer');
+
+            envelopeScreen.style.transition = 'all 0.5s ease';
+            envelopeScreen.style.opacity = '0';
+            envelopeScreen.style.transform = 'scale(0.8)';
+
+            setTimeout(() => {
+                envelopeScreen.style.display = 'none';
+                cardContainer.classList.add('show');
+                triggerHeartsExplosion();
+                playSoftChime();
+            }, 400);
+        }
+
+        // Close Letter Function
+        function closeLetter() {
+            const envelopeScreen = document.getElementById('envelopeScreen');
+            const cardContainer = document.getElementById('cardContainer');
+
+            cardContainer.classList.remove('show');
+
+            setTimeout(() => {
+                envelopeScreen.style.display = 'flex';
+                setTimeout(() => {
+                    envelopeScreen.style.opacity = '1';
+                    envelopeScreen.style.transform = 'scale(1)';
+                }, 50);
+            }, 500);
+        }
+
+        // Hearts / Sparkles Canvas Explosion
+        function triggerHeartsExplosion() {
+            const canvas = document.getElementById('confetti-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const particles = [];
+            const colors = ['#ff4d6d', '#ff758f', '#ffb3c6', '#ff8fa3', '#fff0f3', '#ffd1dc'];
+
+            for (let i = 0; i < 70; i++) {
+                particles.push({
+                    x: canvas.width / 2,
+                    y: canvas.height / 2,
+                    size: Math.random() * 14 + 8,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    vx: (Math.random() - 0.5) * 12,
+                    vy: (Math.random() - 0.7) * 12,
+                    gravity: 0.15,
+                    alpha: 1,
+                    decay: Math.random() * 0.015 + 0.008,
+                    rotation: Math.random() * 360,
+                    type: Math.random() > 0.3 ? 'heart' : 'sparkle'
+                });
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                let alive = false;
+
+                particles.forEach(p => {
+                    if (p.alpha > 0) {
+                        alive = true;
+                        p.x += p.vx;
+                        p.y += p.vy;
+                        p.vy += p.gravity;
+                        p.alpha -= p.decay;
+
+                        ctx.save();
+                        ctx.globalAlpha = Math.max(p.alpha, 0);
+                        ctx.translate(p.x, p.y);
+                        ctx.rotate((p.rotation * Math.PI) / 180);
+
+                        if (p.type === 'heart') {
+                            ctx.font = `${p.size}px serif`;
+                            ctx.fillText('💗', 0, 0);
+                        } else {
+                            ctx.fillStyle = p.color;
+                            ctx.beginPath();
+                            ctx.arc(0, 0, p.size / 2, 0, Math.PI * 2);
+                            ctx.fill();
+                        }
+
+                        ctx.restore();
+                    }
+                });
+
+                if (alive) {
+                    requestAnimationFrame(animate);
+                } else {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                }
+            }
+
+            animate();
+        }
+
+        // Web Audio Chime Sound effect on open
+        function playSoftChime() {
+            try {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContext) return;
+                const ctx = new AudioContext();
+                
+                const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+                notes.forEach((freq, idx) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    
+                    osc.type = 'sine';
+                    osc.frequency.value = freq;
+                    
+                    gain.gain.setValueAtTime(0, ctx.currentTime + idx * 0.08);
+                    gain.gain.linearRampToValueAtTime(0.15, ctx.currentTime + idx * 0.08 + 0.05);
+                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.08 + 0.8);
+                    
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    
+                    osc.start(ctx.currentTime + idx * 0.08);
+                    osc.stop(ctx.currentTime + idx * 0.08 + 0.85);
+                });
+            } catch (e) {
+                // Audio context block bypass
+            }
+        }
+    </script>
+</body>
+</html>
+"""
+
+with open("kartu_ulang_tahun_rasyiq.html", "w", encoding="utf-8") as f:
+    f.write(html_content)
+
+print("HTML file generated successfully!")
