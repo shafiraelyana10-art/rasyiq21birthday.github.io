@@ -1,4 +1,4 @@
-html_content = """<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
@@ -20,8 +20,9 @@ html_content = """<!DOCTYPE html>
             justify-content: center;
             align-items: center;
             overflow-x: hidden;
+            overflow-y: auto;
             position: relative;
-            padding: 20px 10px;
+            padding: 40px 15px;
         }
 
         /* Floating Background Hearts */
@@ -67,6 +68,7 @@ html_content = """<!DOCTYPE html>
             justify-content: center;
             width: 100%;
             max-width: 650px;
+            margin: auto 0;
         }
 
         /* Envelope Wrapper */
@@ -163,6 +165,7 @@ html_content = """<!DOCTYPE html>
             animation: floatHint 2s infinite ease-in-out;
             letter-spacing: 0.5px;
             border: 2px solid #ffb3c6;
+            cursor: pointer;
         }
 
         @keyframes floatHint {
@@ -185,6 +188,7 @@ html_content = """<!DOCTYPE html>
             border: 3px solid #ffe3ec;
             position: relative;
             overflow: hidden;
+            margin-top: 20px;
         }
 
         .card-container.show {
@@ -211,6 +215,7 @@ html_content = """<!DOCTYPE html>
             align-items: center;
             justify-content: center;
             gap: 10px;
+            flex-wrap: wrap;
         }
 
         .card-date {
@@ -513,6 +518,8 @@ html_content = """<!DOCTYPE html>
             setTimeout(() => {
                 envelopeScreen.style.display = 'none';
                 cardContainer.classList.add('show');
+                // Auto scroll ke paling atas layar
+                window.scrollTo({ top: 0, behavior: 'smooth' });
                 triggerHeartsExplosion();
                 playSoftChime();
             }, 400);
@@ -633,9 +640,3 @@ html_content = """<!DOCTYPE html>
     </script>
 </body>
 </html>
-"""
-
-with open("kartu_ulang_tahun_rasyiq.html", "w", encoding="utf-8") as f:
-    f.write(html_content)
-
-print("HTML file generated successfully!")
